@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+
+         <input type="text" v-model="texto"></input>
+            <p>{{texto}}</p>
+            <select v-model="marca">
+            <option value="marea">marea</option>
+            <option value="gol">gol</option>
+            <option value="palio">palio</option>
+            <option value="uno">uno</option>
+        </select>
+        <p> a marca seleciona foi: <strong>{{marca}}</strong></p>
+    
+    <!-- V-IF-->
+     <p v-if="trocar"> esse carrega no true</p>
+     <p v-else="trocar"> esse carrega no false</p>
+     <button @click="trocar = !trocar">trocar</button>
+     <h4>melhores farofas 2026 atualizadas</h4>
+     <ul>
+        <li v-for="farofa in melhoresfarofas">{{ farofa }}</li>
+     </ul>
+     <input type="text" v-model="cor">
+        <p :style="{color: cor}">paragrafo</p>
+    </div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    texto: "placeholder",
+                    marca: "",
+                    trocar: 1,
+                    melhoresfarofas: [
+                        "yoki mandioca bancon",
+                        "zaeli frango",
+                        "pinduca fafora",
+                        "farofa do ze",
+                    ],
+                    cor: "black",
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+</html>
